@@ -10,7 +10,7 @@ export const api = createApi({
   endpoints: (builder) => ({
     getPatients: builder.query({
       query: () => apiRoutes.patients.getAll,
-      providesTags: ["Patients"],
+      providesTags: [{ type: "Patients", id: "LIST" }],
     }),
     //==============================
     getPatientsById: builder.query({
@@ -24,7 +24,7 @@ export const api = createApi({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Patients"],
+      invalidatesTags: [{ type: "Patients", id: "LIST" }],
     }),
     //==============================
     updatePatient: builder.mutation({
@@ -33,8 +33,8 @@ export const api = createApi({
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: (result, error, id) => [
-        "Patients",
+      invalidatesTags: (result, error, { id }) => [
+        { type: "Patients", id: "LIST" },
         { type: "Patients", id },
       ],
     }),
@@ -45,14 +45,14 @@ export const api = createApi({
         method: "DELETE",
       }),
       invalidatesTags: (result, error, id) => [
-        "Patients",
+        { type: "Patients", id: "LIST" },
         { type: "Patients", id },
       ],
     }),
     //========================================================================
     getDoctors: builder.query({
       query: () => apiRoutes.doctors.getAll,
-      providesTags: ["Doctors"],
+      providesTags: [{ type: "Doctors", id: "LIST" }],
     }),
     //=====================================================
     getDoctorById: builder.query({
@@ -66,7 +66,7 @@ export const api = createApi({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Doctors"],
+      invalidatesTags: [{ type: "Doctors", id: "LIST" }],
     }),
     //==============================
     updateDoctor: builder.mutation({
@@ -75,8 +75,8 @@ export const api = createApi({
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: (result, error, id) => [
-        "Doctors",
+      invalidatesTags: (result, error, { id }) => [
+        { type: "Doctors", id: "LIST" },
         { type: "Doctors", id },
       ],
     }),
@@ -87,14 +87,14 @@ export const api = createApi({
         method: "DELETE",
       }),
       invalidatesTags: (result, error, id) => [
-        "Doctors",
+        { type: "Doctors", id: "LIST" },
         { type: "Doctors", id },
       ],
     }),
     //========================================================================
     getAppointments: builder.query({
       query: () => apiRoutes.appointments.getAll,
-      providesTags: ["Appointments"],
+      providesTags: [{ type: "Appointments", id: "LIST" }],
     }),
     getAppointmentById: builder.query({
       query: (id) => apiRoutes.appointments.getById(id),
@@ -107,7 +107,7 @@ export const api = createApi({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: ["Appointments"],
+      invalidatesTags: [{ type: "Appointments", id: "LIST" }],
     }),
     //==============================
     updateAppointment: builder.mutation({
@@ -116,8 +116,8 @@ export const api = createApi({
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: (result, error, id) => [
-        "Appointments",
+      invalidatesTags: (result, error, { id }) => [
+        { type: "Appointments", id: "LIST" },
         { type: "Appointments", id },
       ],
     }),
@@ -128,7 +128,7 @@ export const api = createApi({
         method: "DELETE",
       }),
       invalidatesTags: (result, error, id) => [
-        "Appointments",
+        { type: "Appointments", id: "LIST" },
         { type: "Appointments", id },
       ],
     }),

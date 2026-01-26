@@ -14,7 +14,7 @@ function getItemsForMainMenu(routesList, basePath) {
       resList.push(
         ...getItemsForMainMenu(
           route.children,
-          basePath ? basePath + route.path + "/" : route.path
+          basePath ? basePath + route.path : route.path
         )
       );
     }

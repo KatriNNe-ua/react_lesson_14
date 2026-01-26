@@ -10,7 +10,6 @@ import { frontRoutes } from "@/routes/frontRoutes";
 
 function PatientForm() {
   const [formData, setFormData] = useState(() => emptyPatientData);
-  console.log(formData);
   const { id } = useParams();
   const navigate = useNavigate();
   //=============================
